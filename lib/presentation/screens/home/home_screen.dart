@@ -88,7 +88,7 @@ class HomeScreen extends ConsumerWidget {
             ],
           ),
           error: (error, stackTrace) => Center(child: Text('Error: $error')),
-          loading: () => const Center(child: CircularProgressIndicator()),
+          loading: () => const SizedBox.shrink(),
         ),
       ),
     );

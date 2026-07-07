@@ -3,39 +3,51 @@
     android:id="@+id/widgetContainer"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@android:color/white"
+    android:background="@drawable/widget_card_background"
     android:orientation="vertical"
-    android:padding="12dp">
+    android:padding="16dp">
 
     <TextView
         android:id="@+id/widgetTitle"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Proxima corrida"
+        android:letterSpacing="0.12"
+        android:text="SIGUIENTE CORRIDA"
+        android:textAllCaps="true"
+        android:textColor="@color/color_text_secondary"
+        android:textSize="11sp"
         android:textStyle="bold" />
 
     <TextView
         android:id="@+id/widgetRoute"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
+        android:layout_marginTop="10dp"
+        android:background="@drawable/widget_route_badge_barreal"
+        android:paddingHorizontal="10dp"
+        android:paddingVertical="4dp"
         android:text="Sin datos"
-        android:textSize="20sp"
+        android:textColor="@color/color_barreal"
+        android:textSize="15sp"
         android:textStyle="bold" />
 
     <TextView
         android:id="@+id/widgetTime"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="4dp"
+        android:layout_marginTop="12dp"
         android:text="--:--"
-        android:textSize="18sp" />
+        android:textColor="@color/color_text_primary"
+        android:textSize="28sp"
+        android:textStyle="bold" />
 
     <TextView
         android:id="@+id/widgetConfidence"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="4dp"
-        android:text="0% confianza" />
+        android:layout_marginTop="6dp"
+        android:text="0% confianza"
+        android:textColor="@color/color_text_secondary"
+        android:textSize="13sp" />
 
 </LinearLayout>

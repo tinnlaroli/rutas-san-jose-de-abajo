@@ -23,13 +23,29 @@ class RutasWidgetProvider : AppWidgetProvider() {
                 Context.MODE_PRIVATE
             )
 
-            val ruta = prefs.getString("proxima_ruta", "Sin datos")
-            val hora = prefs.getString("proxima_hora", "--:--")
+            val ruta = prefs.getString("proxima_ruta", "Sin datos") ?: "Sin datos"
+            val hora = prefs.getString("proxima_hora", "--:--") ?: "--:--"
             val confianza = prefs.getInt("confianza", 0)
 
             views.setTextViewText(R.id.widgetRoute, ruta)
             views.setTextViewText(R.id.widgetTime, "~$hora")
             views.setTextViewText(R.id.widgetConfidence, "$confianza% confianza")
+
+            when {
+                ruta.contains("Barreal", ignoreCase = true) -> {
+                    views.setInt(R.id.widgetRoute, "setBackgroundResource", R.drawable.widget_route_badge_barreal)
+                    views.setTextColor(R.id.widgetRoute, context.getColor(R.color.color_barreal))
+                }
+                ruta.contains("Santa Elena", ignoreCase = true) -> {
+                    views.setInt(R.id.widgetRoute, "setBackgroundResource", R.drawable.widget_route_badge_santa_elena)
+                    views.setTextColor(R.id.widgetRoute, context.getColor(R.color.color_santa_elena))
+                }
+                else -> {
+                    views.setInt(R.id.widgetRoute, "setBackgroundResource", R.drawable.widget_route_badge_barreal)
+                    views.setTextColor(R.id.widgetRoute, context.getColor(R.color.color_text_secondary))
+                }
+            }
+
             views.setOnClickPendingIntent(R.id.widgetContainer, launchPendingIntent(context))
 
             appWidgetManager.updateAppWidget(appWidgetId, views)

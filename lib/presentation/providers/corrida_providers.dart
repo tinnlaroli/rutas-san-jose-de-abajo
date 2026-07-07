@@ -26,3 +26,9 @@ final corridasStreamProvider = StreamProvider<List<domain.Corrida>>((ref) {
   final repository = ref.watch(corridaRepositoryProvider);
   return repository.watchAll();
 });
+
+/// Seed + primera emision del stream; el splash espera esto antes de cerrar.
+final appBootstrapProvider = FutureProvider<void>((ref) async {
+  await ref.watch(seedInitializationProvider.future);
+  await ref.watch(corridasStreamProvider.future);
+});

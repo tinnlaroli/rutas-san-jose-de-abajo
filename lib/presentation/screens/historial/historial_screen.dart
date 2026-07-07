@@ -369,8 +369,20 @@ class _CorridaListItem extends StatelessWidget {
 
     return Dismissible(
       key: ValueKey(corrida.id),
-      direction: DismissDirection.endToStart,
+      direction: DismissDirection.horizontal,
       background: Container(
+        alignment: Alignment.centerLeft,
+        padding: const EdgeInsets.only(left: 20),
+        decoration: BoxDecoration(
+          color: colorAccentSoft,
+          borderRadius: BorderRadius.circular(radiusSm),
+        ),
+        child: const Icon(
+          PhosphorIconsRegular.pencilSimple,
+          color: colorTextPrimary,
+        ),
+      ),
+      secondaryBackground: Container(
         alignment: Alignment.centerRight,
         padding: const EdgeInsets.only(right: 20),
         decoration: BoxDecoration(
@@ -382,7 +394,11 @@ class _CorridaListItem extends StatelessWidget {
           color: Color(0xFF9F2F2D),
         ),
       ),
-      confirmDismiss: (_) async {
+      confirmDismiss: (direction) async {
+        if (direction == DismissDirection.startToEnd) {
+          context.push('/historial/${corrida.id}/editar');
+          return false;
+        }
         return await showDialog<bool>(
           context: context,
           builder: (context) => AlertDialog(

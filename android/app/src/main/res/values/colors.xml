@@ -2,4 +2,20 @@
 <resources>
     <color name="launch_background">#FBFBFA</color>
     <color name="ic_launcher_background">#E6FBF4</color>
+
+    <!-- Brand -->
+    <color name="color_accent">#09E294</color>
+    <color name="color_barreal">#7DD958</color>
+    <color name="color_santa_elena">#39B5FF</color>
+    <color name="color_barreal_soft">#EDF7E8</color>
+    <color name="color_santa_elena_soft">#E8F6FF</color>
+    <color name="color_accent_soft">#E6FBF4</color>
+
+    <!-- Neutrals -->
+    <color name="color_canvas">#FBFBFA</color>
+    <color name="color_surface">#FFFFFF</color>
+    <color name="color_border">#EAEAEA</color>
+    <color name="color_text_primary">#2F3437</color>
+    <color name="color_text_secondary">#787774</color>
+    <color name="color_text_muted">#A8A5A0</color>
 </resources>

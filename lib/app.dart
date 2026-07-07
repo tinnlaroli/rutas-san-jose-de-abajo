@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'core/constants.dart';
 import 'core/page_transitions.dart';
 import 'core/theme.dart';
+import 'presentation/providers/corrida_providers.dart';
 import 'presentation/screens/form/corrida_form_screen.dart';
 import 'presentation/screens/grafica/grafica_screen.dart';
 import 'presentation/screens/home/home_screen.dart';
@@ -71,10 +72,12 @@ class _RutasAppState extends ConsumerState<RutasApp> {
   @override
   Widget build(BuildContext context) {
     if (_showSplash) {
+      ref.watch(appBootstrapProvider);
       return MaterialApp(
         debugShowCheckedModeBanner: false,
         theme: rutasTheme,
         home: SplashScreen(
+          bootstrap: ref.read(appBootstrapProvider.future),
           onComplete: () => setState(() => _showSplash = false),
         ),
       );
