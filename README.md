@@ -85,17 +85,23 @@ android/
 
 ## Cómo funciona la predicción
 
-`PredictionService` (v1) usa solo datos locales:
+`PredictionService` (v2) usa un modelo híbrido on-device con solo datos locales:
 
-1. Filtra corridas de los últimos **90 días** por ruta.
-2. Prioriza el **bloque horario** actual (mañana 6–11, mediodía 11–14, tarde 14–18, noche 18–22).
-3. Si hay suficientes muestras, filtra también por **día de la semana**.
-4. Calcula intervalos entre corridas consecutivas y toma la **mediana**.
-5. Estima la próxima hora = última corrida + mediana.
-6. **Confianza** según cantidad y consistencia de muestras.
-7. **Margen** según dispersión de intervalos.
+1. Filtra corridas de los últimos **90 días** por ruta (Barreal y Santa Elena por separado).
+2. Agrupa en **buckets** según el día:
+   - **Lunes–viernes**: `(día, bloque horario)` → fallback a día laboral
+   - **Fin de semana**: bloque horario → fallback a todo el fin de semana
+3. **Predictor A — hora típica**: mediana ponderada del minuto del día (peso por fuente y recencia).
+4. **Predictor B — intervalo**: gap desde la última pasada; prioriza intervalos **estables del mismo día**.
+5. **Fusión**: combina ambos candidatos según contexto (si hubo corrida hoy, pesa más el intervalo).
+6. **Pesos por fuente**: botón `1.0`, manual `0.7`, referido `0.4`. Con ≥2 botones en el bucket, la hora típica usa solo esos registros.
+7. **Confianza y margen**: más altos entre semana y con intervalo estable; más amplios en fin de semana.
+
+Bloques horarios: mañana 6–11, mediodía 11–14, tarde 14–18, noche 18–22.
 
 La predicción global (`proximaCorridaProvider`) devuelve la más cercana entre Barreal y Santa Elena.
+
+Módulos en `lib/domain/services/prediction/`.
 
 ---
 
