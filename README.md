@@ -240,3 +240,4 @@ El `.gitignore` excluye artefactos generados y archivos locales:
 ## Licencia
 
 Proyecto personal. Uso privado.
+
