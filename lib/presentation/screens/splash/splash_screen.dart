@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:full_svg_flutter/full_svg_flutter.dart';
 
 import '../../../core/constants.dart';
 import '../../widgets/bus_animated_loader.dart';
@@ -24,12 +23,10 @@ class _SplashScreenState extends State<SplashScreen>
 
   late final AnimationController _fadeController;
   late final Animation<double> _fade;
-  late final AnimatedSvgController _busController;
 
   @override
   void initState() {
     super.initState();
-    _busController = AnimatedSvgController();
     _fadeController = AnimationController(
       vsync: this,
       duration: const Duration(milliseconds: 500),
@@ -58,7 +55,6 @@ class _SplashScreenState extends State<SplashScreen>
 
   @override
   void dispose() {
-    _busController.dispose();
     _fadeController.dispose();
     super.dispose();
   }
@@ -73,10 +69,7 @@ class _SplashScreenState extends State<SplashScreen>
       body: Center(
         child: FadeTransition(
           opacity: _fade,
-          child: BusAnimatedLoader(
-            size: loaderSize,
-            controller: _busController,
-          ),
+          child: BusAnimatedLoader(size: loaderSize),
         ),
       ),
     );
